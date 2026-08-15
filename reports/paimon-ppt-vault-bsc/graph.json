@@ -140,12 +140,25 @@
     }
   },
   "upstream_authority": {
-    "note": "No AccessControlEnumerable anywhere in the graph. Current role holders require historical RoleGranted/RoleRevoked event reconstruction. See roles.json for status.",
+    "note": "No AccessControlEnumerable anywhere in the graph. Full historical RoleGranted/RoleRevoked reconstruction was attempted and hit a hard free-tier RPC/explorer wall (see data/roles.json and GAPS.md #1 for exact endpoint-by-endpoint reasons) - closed, not pending. One concrete holder WAS found via a different route (see concrete_finding below). Everything else in roles_requiring_holder_resolution remains genuinely unknown.",
+    "concrete_finding": {
+      "address": "0xbc6f07125a515ba1200c61e31b00250be5efcf5c",
+      "address_type": "EOA (confirmed empty eth_getCode) - a single private key, not a multisig or timelock",
+      "confirmed_roles_via_direct_hasRole_calls": {
+        "vault.OPERATOR_ROLE": true,
+        "assetController.KEEPER_ROLE": true,
+        "oracleAdapter.KEEPER_ROLE": true,
+        "all_DEFAULT_ADMIN_ROLE_ADMIN_ROLE_UPGRADER_ROLE_checks": false
+      },
+      "how_found": "Not via historical enumeration - via directly pulling eth_getTransactionByHash for one unrecognized event a partial log scan happened to surface (vault emitted a custom event, topic0 0xf3b47c8a...e5e, at block 115981368 / 2026-08-15T00:05:00Z, calling unresolved selector vault.0xd72ffc35() with zero args), then checking that tx's sender against every known role directly.",
+      "context": "nonce ~3051-3053 at time of checking, ~0.0137 BNB balance - consistent with an actively-used automated keeper/operator bot key, not a rarely-touched cold wallet.",
+      "significance": "This is the tier that directly gates transferAssetTo (send vault USDT to any address) and approveAsset on the vault. It is confirmed to be a single EOA. The higher tier (DEFAULT_ADMIN_ROLE/ADMIN_ROLE/UPGRADER_ROLE - what the protocol's docs claim is multisig+timelock controlled) remains completely unverified - this finding neither confirms nor refutes that claim, since this address doesn't hold any of those three roles."
+    },
     "roles_requiring_holder_resolution": [
-      "vault: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, OPERATOR_ROLE, UPGRADER_ROLE",
-      "assetController: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE, LIQUIDATOR_ROLE, KEEPER_ROLE, REBALANCER_ROLE",
+      "vault: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE (OPERATOR_ROLE partially resolved - see concrete_finding; other holders, if any, still unknown)",
+      "assetController: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE, LIQUIDATOR_ROLE, REBALANCER_ROLE (KEEPER_ROLE partially resolved)",
       "redemptionManager: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE",
-      "oracleAdapter: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE, KEEPER_ROLE"
+      "oracleAdapter: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE (KEEPER_ROLE partially resolved)"
     ],
     "documented_but_unverified_claims": {
       "source": "Paimon Finance public gitbook (protocol's own documentation - INTENT, not verified reality)",
