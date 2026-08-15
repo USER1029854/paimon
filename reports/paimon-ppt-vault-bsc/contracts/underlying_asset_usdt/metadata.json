@@ -1,0 +1,10 @@
+{
+  "address": "0x55d398326f99059ff775485246999027b3197955",
+  "chain": "BSC (56)",
+  "label": "Binance-Peg BSC-USD (USDT)",
+  "role": "underlying asset held/accounted by the vault (vault.asset())",
+  "type": "standard ERC20, NOT a proxy",
+  "verified_source": true,
+  "verified_via": "Sourcify v2 API - creationMatch=match, runtimeMatch=match, verifiedAt=2024-08-08T12:32:05Z",
+  "note": "Confirmed genuine - deployed bytecode matches verified source exactly. Not fetched into this repo since it is a well-known, widely-used, independently-verified token; see Sourcify for its source."
+}

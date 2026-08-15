@@ -1,0 +1,8 @@
+{
+  "address": "0x8505c32631034A7cE8800239c08547e0434EdaD9",
+  "chain": "BSC (56)",
+  "role": "TARGET - as handed over from discovery step",
+  "type": "EIP-1967 minimal proxy",
+  "resolves_to": "../vault_implementation/",
+  "note": "Discovery step's etherscan.io link was incorrect - this address has no bytecode on Ethereum. Located on BSC by sweeping chains."
+}

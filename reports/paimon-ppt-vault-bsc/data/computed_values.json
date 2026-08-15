@@ -1,0 +1,15 @@
+{
+  "assetController": "0x573f8600",
+  "redemptionManager": "0x3278eb04",
+  "OPERATOR_ROLE_selector": "0xf5b541a6",
+  "ADMIN_ROLE_selector": "0x75b238fc",
+  "paused": "0x5c975abb",
+  "getLayer1Liquidity": "0x60f556f3",
+  "getLayer2Liquidity": "0x235e413e",
+  "getLayer3Liquidity": "0x04d6b88a",
+  "RoleGranted_topic0": "0x2f8788117e7eff1d82e926ec794901d17c78024a50270940304540a733656f0d",
+  "RoleRevoked_topic0": "0xf6391f5c32d9c69d2a47ea670b442974b53935d1edc7fd64eb21e047a839171b",
+  "Upgraded_topic0": "0xbc7cd75a20ee27fd9adebab32041f755214dbc6bffa90cc0225b39da2e5c2d3b",
+  "AdminChanged_topic0": "0x7e644d79422f17c01e4894b5f4f588d331ebfa28653d42ae832dc59e38c9798f",
+  "Approval_topic0": "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+}

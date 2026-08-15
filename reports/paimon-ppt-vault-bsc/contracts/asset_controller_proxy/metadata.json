@@ -1,0 +1,7 @@
+{
+  "address": "0x6f5170956132588e9b2844478f1ff1b387573a3d",
+  "chain": "BSC (56)",
+  "role": "downstream dependency of target (vault.assetController())",
+  "type": "EIP-1967 minimal proxy",
+  "resolves_to": "../asset_controller_implementation/"
+}

@@ -1,0 +1,7 @@
+{
+  "address": "0xd614a6fe8c35ac9af4f59cd14849877179cdcdb9",
+  "chain": "BSC (56)",
+  "role": "downstream dependency of target (vault.redemptionManager())",
+  "type": "EIP-1967 minimal proxy",
+  "resolves_to": "../redemption_manager_implementation/"
+}

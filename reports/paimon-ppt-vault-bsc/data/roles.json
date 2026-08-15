@@ -1,0 +1,36 @@
+{
+  "status": "PENDING - current role holders not yet resolved as of this commit",
+  "why_pending": "None of the four contracts in this graph implement AccessControlEnumerable, so there is no on-chain enumeration method for 'who currently holds role X'. The only way to reconstruct current holders is to replay the full RoleGranted/RoleRevoked event history since each contract's deployment and net grants against revocations chronologically, per role, per contract. That requires scanning ~6 months of BSC block history (~5-6M blocks) via chunked eth_getLogs calls, since every free RPC/explorer endpoint available in this environment caps historical log queries to 5,000-10,000 blocks per call (see README's Tooling Constraints section) and BscScan's own log API is blocked entirely for this chain on the API key provided. A background scan was launched to do this chunked reconstruction; its results were not yet available at the time of this commit. A follow-up commit will populate this file once that data lands.",
+  "roles_to_resolve": {
+    "vault (0x8505c32631034A7cE8800239c08547e0434EdaD9)": [
+      "DEFAULT_ADMIN_ROLE (0x00...00)",
+      "ADMIN_ROLE (0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775)",
+      "OPERATOR_ROLE (0x97667070c54ef182b0f5858b034beac1b6f3089aa2d3188bb1e8929f4fa9b929) - HIGHEST PRIORITY: gates transferAssetTo, a direct drain vector per original discovery notes",
+      "UPGRADER_ROLE (0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3) - can replace the entire implementation logic"
+    ],
+    "assetController (0x6f5170956132588e9b2844478f1ff1b387573a3d)": [
+      "DEFAULT_ADMIN_ROLE", "ADMIN_ROLE", "UPGRADER_ROLE",
+      "LIQUIDATOR_ROLE (0x5e17fc5225d4a099df75359ce1f405503ca79498a8dc46a7d583235a0ee45c16)",
+      "KEEPER_ROLE (0xfc8737ab85eb45125971625a9ebdb75cc78e01d5c1fa80c4c6e5203f47bc4fab)",
+      "REBALANCER_ROLE (0xccc64574297998b6c3edf6078cc5e01268465ff116954e3af02ff3a70a730f46)"
+    ],
+    "redemptionManager (0xd614a6fe8c35ac9af4f59cd14849877179cdcdb9)": [
+      "DEFAULT_ADMIN_ROLE", "ADMIN_ROLE", "UPGRADER_ROLE"
+    ],
+    "oracleAdapter (0x6b752f021749d8d82ce6262adaaf093cfaea3034)": [
+      "DEFAULT_ADMIN_ROLE", "ADMIN_ROLE", "UPGRADER_ROLE", "KEEPER_ROLE"
+    ]
+  },
+  "documented_claims_to_verify_against_actual_holders": {
+    "source": "Paimon Finance public gitbook - THIS IS DOCUMENTED INTENT, NOT VERIFIED ON-CHAIN FACT. The whole point of resolving actual holders is to check this claim, not assume it.",
+    "DEFAULT_ADMIN_ROLE_and_ADMIN_ROLE": "docs claim 'Multisig' authority",
+    "UPGRADER_ROLE": "docs claim 'Held by Timelock'",
+    "verification_still_needed_once_holder_addresses_are_known": [
+      "Is the holder address a contract or an EOA? (An EOA holding ADMIN_ROLE despite docs claiming 'multisig' would be a major, concrete finding.)",
+      "If a contract: is it actually a recognizable multisig (e.g. Gnosis Safe bytecode pattern) or timelock, or just an arbitrary contract?",
+      "If a multisig: what is its threshold and signer set? (requires resolving through to that contract's own storage/state - not yet possible without an address)",
+      "How many times has each role been granted/revoked? A role with many churn events is a different risk profile than one set once at deployment and never touched."
+    ]
+  },
+  "pending_background_task": "agent a07149d5da0619574 - initial run returned an incomplete/non-substantive summary despite 53 tool calls; a follow-up message was sent requesting the actual structured event data. Awaiting response as of this commit."
+}

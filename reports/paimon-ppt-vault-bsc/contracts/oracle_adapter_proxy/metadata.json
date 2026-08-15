@@ -1,0 +1,7 @@
+{
+  "address": "0x6b752f021749d8d82ce6262adaaf093cfaea3034",
+  "chain": "BSC (56)",
+  "role": "second-order downstream dependency (assetController.oracleAdapter()) - not in original discovery data, found by walking the graph outward",
+  "type": "EIP-1967 minimal proxy",
+  "resolves_to": "../oracle_adapter_implementation/"
+}

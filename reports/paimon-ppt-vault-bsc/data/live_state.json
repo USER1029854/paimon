@@ -1,0 +1,80 @@
+{
+  "snapshot_context": {
+    "block_number_approx": "0x6ebdd42 (116120898 decimal)",
+    "chain": "BSC mainnet (56)",
+    "rpc_used": "https://bsc.publicnode.com (direct JSON-RPC, no API key)",
+    "note": "All values below were read via direct eth_call at or near this block. Minor cross-call drift (a few blocks) is possible since calls were not all batched atomically; noted where it affects interpretation."
+  },
+  "vault": {
+    "paused": false,
+    "owner()": "reverts - no Ownable pattern, pure AccessControl",
+    "totalSupply_raw": "11977102743303420003869875",
+    "totalSupply_approx_18dp": "11977102.743303",
+    "totalAssets_raw": "12316665673368412644771896",
+    "totalAssets_approx_18dp": "12316665.673368",
+    "sharePrice_approx": "1.028379",
+    "getLayer1Liquidity_approx": "614266.637280",
+    "getLayer2Liquidity_approx": "105098.641162",
+    "getLayer3Liquidity_direct_call": "NOTE: 0x04d6b88a (the selector for the literally-named 'getLayer3Liquidity()') is NOT present in the vault's function dispatcher at all - confirmed by checking the full extracted selector table. The earlier 'revert' seen when calling it was the contract's default catch-all for an unrecognized selector, not a gated/broken function. There is no dedicated getLayer3Liquidity() getter under that exact name.",
+    "totalLockedShares_approx": "334.509678",
+    "getVaultState_decoded": {
+      "raw_hex": "0x0000000000000000000000000000000000000000000a3027ceda4be262f2c53200000000000000000000000000000000000000000009e8400a6c8876f321e4b30000000000000000000000000000000000000000000000000e4589f253f2c73500000000000000000000000000000000000000000000821379000f11fbeb1c7e00000000000000000000000000000000000000000000164168a4145f8962a000000000000000000000000000000000000000000000099818c43e0c18dbdc239e000000000000000000000000000000000000000000000012a449daed1f406d9000000000000000000000000000000000000000000000001222411c8f80dd8d810000000000000000000000000000000000000000000000000000000000000000",
+      "word_0_totalAssets_approx": "12316666.115652",
+      "word_1_totalSupply_approx": "11977102.743303",
+      "word_2_sharePrice_approx": "1.028379",
+      "word_3_layer1_approx": "614266.849895",
+      "word_4_layer2_approx": "105098.641162",
+      "word_5_UNNAMED_likely_layer3_approx": "11598588.944538",
+      "word_5_interpretation": "layer1(word3) + layer2(word4) + word5 = ~12,317,954, closely matches totalAssets. Strong circumstantial evidence word5 is the 'Layer 3 / long-duration RWA' bucket, but no dedicated named getter confirms this independently - inferred from arithmetic consistency only.",
+      "word_6_UNKNOWN_approx": "343.879627",
+      "word_6_interpretation": "not matched to any resolved getter name. Candidates tried and rejected (selector present but call not matching / not found in dispatcher): standardRedemptionQuota, pendingRedemptions, emergencyRedemptionQuota.",
+      "word_7_totalLockedShares_approx": "334.509678",
+      "word_7_note": "matches dedicated totalLockedShares() call - confirms field ordering interpretation is at least partially correct",
+      "word_8_value": "0",
+      "word_8_interpretation": "unknown - could be a reserved/unused field, a boolean flag (0=false), or emergencyRedemptionQuota currently at zero"
+    },
+    "on_chain_usdt_balanceOf_vault_raw": "944440317305356201306",
+    "on_chain_usdt_balanceOf_vault_approx": "944.440317",
+    "bnb_native_balance": "0"
+  },
+  "reality_gap_finding": {
+    "claimed_totalAssets_approx": "12316665.67 USDT",
+    "real_usdt_found_across_entire_resolved_graph": {
+      "vault": "944.44",
+      "assetController": "0",
+      "redemptionManager": "0",
+      "pSPCX_documented_rwa_token": "0 (checked directly - vault/AC/RM hold none)",
+      "xSPCX_documented_rwa_token": "0 (checked directly - vault/AC/RM hold none)",
+      "total": "944.44"
+    },
+    "percent_of_claim_with_verified_on_chain_backing": "~0.0077%",
+    "caveat": "This does not prove the ~11.6M claim is false. The protocol's own documentation describes this as an RWA vault with a Layer 3 tier explicitly meant to represent 'private equity and RWA' with 'Quarterly+ (T+90 or longer)' settlement - i.e. off-chain-settled backing is the documented design, not necessarily a red flag by itself. What this finding establishes is narrower and firmer: no on-chain token evidence for that backing exists anywhere in the graph this investigation could resolve, INCLUDING the two specific RWA tokens (pSPCX/xSPCX) the protocol's own docs name as examples of that backing. Whether adequate off-chain backing genuinely exists is outside what on-chain data alone can answer - this is exactly the boundary the audit needs to pick up from here (e.g. by requesting attestation/proof-of-reserve from the protocol team for the off-chain-settled portion)."
+  },
+  "asset_controller": {
+    "usdt_balanceOf": "0",
+    "swapHelper": "0x0000000000000000000000000000000000000000 (unset)",
+    "oracleAdapter": "0x6b752f021749d8d82ce6262adaaf093cfaea3034",
+    "defaultSwapSlippage_raw": 100,
+    "defaultSwapSlippage_interpretation": "100 basis points = 1.00%",
+    "getAssetBalance_probe_results": {
+      "note": "getAssetBalance(address) reverts for any address not registered as a tracked asset. Tried and all reverted (i.e. NOT registered): BUSD, WBNB, USDC-BSC, pSPCX, xSPCX, PointsHubV2, StakingModule.",
+      "conclusion": "Could not enumerate the full registered-asset list (no 'list all assets' getter found/resolved). Consistent with USDT being the only actively-used asset in practice, but does not rule out other registered assets under addresses not tried."
+    }
+  },
+  "redemption_manager": {
+    "usdt_balanceOf": "0",
+    "vault_backreference": "0x8505c32631034A7cE8800239c08547e0434EdaD9 (matches target - sanity check passed)",
+    "assetController_backreference": "0x6f5170956132588e9b2844478f1ff1b387573a3d (matches - sanity check passed)",
+    "getRequestCount": 151,
+    "note": "151 historical redemption requests confirms real usage, not a dormant/empty deployment."
+  },
+  "oracle_adapter": {
+    "getPrice_USDT_result": "reverts with custom error (returndata 0x2c283834) - likely means USDT is not a registered price feed, which would be expected (settlement asset, not an RWA needing external pricing)",
+    "note": "Multi-feed design implied by removeFeed(address) taking an address key. Could not enumerate which assets DO have registered feeds without knowing their addresses in advance."
+  },
+  "allowance_checks": {
+    "method": "direct allowance(owner,spender) eth_call on the USDT contract for every ordered pair among {vault, assetController, redemptionManager, oracleAdapter}",
+    "result": "ALL ZERO in every direction checked",
+    "caveat": "This only rules out standing approvals AMONG the four addresses already resolved into this graph. It does NOT rule out a standing approval from any of them to an address outside this known set (e.g. a swap router, or an EOA) - that requires the historical Approval event scan (see roles.json / pending background work)."
+  }
+}

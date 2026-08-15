@@ -1,0 +1,187 @@
+{
+  "target": {
+    "label": "PPT (Paimon Prime Vault)",
+    "chain": "BNB Smart Chain (BSC), chainId 56",
+    "address": "0x8505c32631034A7cE8800239c08547e0434EdaD9",
+    "note_on_discovery_data": "Discovery step supplied an etherscan.io (Ethereum mainnet) link for this address. That address has zero bytecode on Ethereum and on every other chain checked except BSC. All findings below are on BSC, chainId 56.",
+    "contract_type": "EIP-1967 minimal proxy (custom, ~130 bytes, delegatecalls to implementation read from the standard EIP-1967 implementation storage slot)",
+    "eip1967_implementation_slot_value": "0x56d2f19d5cf0275fb5107a6f3cb451a56aaac0f7",
+    "eip1967_admin_slot_value": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "eip1967_beacon_slot_value": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "upgrade_mechanism": "UUPS (ERC-1822). Admin slot is zero (no separate ProxyAdmin/TransparentUpgradeableProxy pattern). Implementation exposes upgradeToAndCall(address,bytes) and proxiableUUID(), gated by UPGRADER_ROLE.",
+    "resolves_to": "vault_implementation"
+  },
+  "downstream": {
+    "vault_implementation": {
+      "address": "0x56d2f19d5cf0275fb5107a6f3cb451a56aaac0f7",
+      "bytecode_size_bytes": 15276,
+      "verified_source": false,
+      "verification_checked_via": ["Sourcify v2 API (chain 56)", "BscScan API via Etherscan V2 unified endpoint (blocked - see gaps)", "BscScan website (blocked, HTTP 403)", "web.archive.org snapshot (blocked in this environment)"],
+      "role_hashes": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "ADMIN_ROLE": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+        "OPERATOR_ROLE": "0x97667070c54ef182b0f5858b034beac1b6f3089aa2d3188bb1e8929f4fa9b929",
+        "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3"
+      },
+      "accesscontrolenumerable": false,
+      "confirmed_privileged_functions": [
+        "transferAssetTo(address,uint256) [OPERATOR_ROLE] - sends vault's underlying asset to any address",
+        "approveAsset(address,address,uint256) [OPERATOR_ROLE] - approves any spender for any token vault holds",
+        "lockShares(address,uint256) / unlockShares(address,uint256) [role-gated] - force-move shares into/out of locked pending-redemption state",
+        "burnLockedShares(address,uint256) [role-gated]",
+        "setRedemptionManager(address) [ADMIN_ROLE presumed]",
+        "grantRole / revokeRole / renounceRole [standard AccessControl]",
+        "pause() / unpause() [role-gated]",
+        "upgradeToAndCall(address,bytes) [UPGRADER_ROLE]"
+      ],
+      "references": {
+        "asset": {"address": "0x55d398326f99059ff775485246999027b3197955", "resolves_to": "underlying_asset_usdt"},
+        "assetController": {"address": "0x6f5170956132588e9b2844478f1ff1b387573a3d", "resolves_to": "asset_controller_proxy"},
+        "redemptionManager": {"address": "0xd614a6fe8c35ac9af4f59cd14849877179cdcdb9", "resolves_to": "redemption_manager_proxy"}
+      },
+      "selectors_file": "contracts/vault_implementation/selectors.json"
+    },
+    "underlying_asset_usdt": {
+      "address": "0x55d398326f99059ff775485246999027b3197955",
+      "label": "Binance-Peg BSC-USD (USDT)",
+      "is_proxy": false,
+      "eip1967_implementation_slot_value": "zero (confirmed not a proxy - immutable, non-upgradeable logic)",
+      "verified_source": true,
+      "verified_via": "Sourcify v2 API - creationMatch=match, runtimeMatch=match, verifiedAt=2024-08-08T12:32:05Z",
+      "note": "Well-known, widely-used token. Confirmed genuine deployed bytecode matches verified source exactly - not an altered/fake copy."
+    },
+    "asset_controller_proxy": {
+      "address": "0x6f5170956132588e9b2844478f1ff1b387573a3d",
+      "contract_type": "EIP-1967 minimal proxy (same pattern as target)",
+      "eip1967_implementation_slot_value": "0xf0a1482f74fb481090b54c4bf9387de4170cc67b",
+      "eip1967_admin_slot_value": "zero (UUPS pattern, same as target)",
+      "resolves_to": "asset_controller_implementation",
+      "live_state": {
+        "usdt_balanceOf": "0",
+        "swapHelper_address": "0x0000000000000000000000000000000000000000 (UNSET)",
+        "oracleAdapter_address": "0x6b752f021749d8d82ce6262adaaf093cfaea3034"
+      }
+    },
+    "asset_controller_implementation": {
+      "address": "0xf0a1482f74fb481090b54c4bf9387de4170cc67b",
+      "bytecode_size_bytes": 23568,
+      "verified_source": false,
+      "role_hashes": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "ADMIN_ROLE": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+        "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3",
+        "LIQUIDATOR_ROLE": "0x5e17fc5225d4a099df75359ce1f405503ca79498a8dc46a7d583235a0ee45c16",
+        "KEEPER_ROLE": "0xfc8737ab85eb45125971625a9ebdb75cc78e01d5c1fa80c4c6e5203f47bc4fab",
+        "REBALANCER_ROLE": "0xccc64574297998b6c3edf6078cc5e01268465ff116954e3af02ff3a70a730f46"
+      },
+      "confirmed_privileged_functions": [
+        "removeAsset(address)", "setAssetActive(address,bool)", "setSwapHelper(address)",
+        "setOracleAdapter(address)", "redeemAsset(address,uint256)", "refreshCache()",
+        "setDefaultSwapSlippage(uint256) - current live value: 100 (basis points, i.e. 1.00%)",
+        "upgradeToAndCall(address,bytes) [UPGRADER_ROLE]"
+      ],
+      "references": {
+        "swapHelper": {"address": "unset (zero)", "resolves_to": null},
+        "oracleAdapter": {"address": "0x6b752f021749d8d82ce6262adaaf093cfaea3034", "resolves_to": "oracle_adapter_proxy"}
+      },
+      "selectors_file": "contracts/asset_controller_implementation/selectors.json"
+    },
+    "redemption_manager_proxy": {
+      "address": "0xd614a6fe8c35ac9af4f59cd14849877179cdcdb9",
+      "contract_type": "EIP-1967 minimal proxy (same pattern as target)",
+      "eip1967_implementation_slot_value": "0x772d0e0f26074c1f4c74e98c111e3c80511aab6c",
+      "eip1967_admin_slot_value": "zero (UUPS pattern, same as target)",
+      "resolves_to": "redemption_manager_implementation",
+      "live_state": {
+        "usdt_balanceOf": "0",
+        "vault_backreference_confirmed": "0x8505c32631034A7cE8800239c08547e0434EdaD9 (matches target)",
+        "assetController_backreference_confirmed": "0x6f5170956132588e9b2844478f1ff1b387573a3d (matches)",
+        "getRequestCount": 151
+      }
+    },
+    "redemption_manager_implementation": {
+      "address": "0x772d0e0f26074c1f4c74e98c111e3c80511aab6c",
+      "bytecode_size_bytes": 20128,
+      "verified_source": false,
+      "role_hashes": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "ADMIN_ROLE": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+        "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3"
+      },
+      "confirmed_privileged_functions": [
+        "requestRedemption(uint256,address)", "cancelRedemption(uint256)", "cancelSettlement(uint256)",
+        "settleRedemption(uint256)", "setBaseRedemptionFee(uint256) - setter confirmed present, current value unreadable (no matching getter found)",
+        "upgradeToAndCall(address,bytes) [UPGRADER_ROLE]"
+      ],
+      "selectors_file": "contracts/redemption_manager_implementation/selectors.json"
+    },
+    "oracle_adapter_proxy": {
+      "address": "0x6b752f021749d8d82ce6262adaaf093cfaea3034",
+      "contract_type": "EIP-1967 minimal proxy (same pattern as target)",
+      "eip1967_implementation_slot_value": "0x14258a9f73993ab364279117f6e7fe589970dd6c",
+      "resolves_to": "oracle_adapter_implementation",
+      "discovered_via": "assetController.oracleAdapter() call - NOT mentioned in original discovery data, found by walking the graph outward"
+    },
+    "oracle_adapter_implementation": {
+      "address": "0x14258a9f73993ab364279117f6e7fe589970dd6c",
+      "bytecode_size_bytes": 9670,
+      "verified_source": false,
+      "role_hashes": {
+        "DEFAULT_ADMIN_ROLE": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "ADMIN_ROLE": "0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775",
+        "UPGRADER_ROLE": "0x189ab7a9244df0848122154315af71fe140f3db0fe014031783b0946b8c9d2e3",
+        "KEEPER_ROLE": "0xfc8737ab85eb45125971625a9ebdb75cc78e01d5c1fa80c4c6e5203f47bc4fab"
+      },
+      "confirmed_privileged_functions": [
+        "getPrice(address)", "removeFeed(address)", "upgradeToAndCall(address,bytes) [UPGRADER_ROLE]"
+      ],
+      "note": "getPrice(USDT) reverts with custom error - USDT is likely not a registered priced feed (expected: it's the settlement/reserve asset, not an RWA needing external pricing). Multi-feed registry implied by removeFeed(address) taking an address key.",
+      "selectors_file": "contracts/oracle_adapter_implementation/selectors.json"
+    }
+  },
+  "upstream_authority": {
+    "note": "No AccessControlEnumerable anywhere in the graph. Current role holders require historical RoleGranted/RoleRevoked event reconstruction. See roles.json for status.",
+    "roles_requiring_holder_resolution": [
+      "vault: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, OPERATOR_ROLE, UPGRADER_ROLE",
+      "assetController: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE, LIQUIDATOR_ROLE, KEEPER_ROLE, REBALANCER_ROLE",
+      "redemptionManager: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE",
+      "oracleAdapter: DEFAULT_ADMIN_ROLE, ADMIN_ROLE, UPGRADER_ROLE, KEEPER_ROLE"
+    ],
+    "documented_but_unverified_claims": {
+      "source": "Paimon Finance public gitbook (protocol's own documentation - INTENT, not verified reality)",
+      "claims": [
+        "DEFAULT_ADMIN_ROLE/ADMIN_ROLE described as held by a 'Multisig'",
+        "UPGRADER_ROLE described as 'Held by Timelock'",
+        "Named-but-address-undisclosed contracts described as existing: PaimonTreasury, RebalanceStrategyService, TokenBridge, vePool",
+        "Docs' own risk disclosure states: 'An upgrade error or compromised admin key could in principle break the 1:N peg (TokenBridge invariant)' - i.e. the protocol itself flags admin-key risk on a contract this investigation could not locate on-chain"
+      ]
+    }
+  },
+  "adjacent_ecosystem_checked_not_connected": {
+    "note": "These addresses are named in Paimon Finance's own documentation as part of the same product ecosystem. Checked directly for actual on-chain connection to the vault's custody/control graph (token balance, registered-asset status, role grants). None found connected as of this snapshot.",
+    "contracts": {
+      "pSPCX_EIP3643_SpaceX_SPV_token": {
+        "address": "0x6DC9a487bF8Fd047e41AB336003AE6e4FE602646",
+        "bytecode_present": true,
+        "is_proxy": true,
+        "implementation": "0x234eb7b6c83420fe6cb80438e637c017c5603cd6",
+        "checked": "balanceOf(vault/assetController/redemptionManager) = 0 for all three; assetController.getAssetBalance() reverts (not a registered asset)"
+      },
+      "xSPCX_shadow_free_transfer_variant": {
+        "address": "0x05353Dabf163Fb2fec87f9e0f00f94Eae4AC1631",
+        "bytecode_present": true,
+        "is_proxy": true,
+        "implementation": "0x131a4a3809a749061f82034b137b3e20f688c073",
+        "checked": "balanceOf(vault/assetController/redemptionManager) = 0 for all three"
+      },
+      "LaunchpadDropV4": {"address": "0xea088Af719F3238982823fa5eE1C1FaCb2E0e231", "bytecode_present": true, "checked": "no evidence of connection found; not deep-dived given no connection signal"},
+      "PaimonBadge_NFT": {"address": "0x48e9a6846D9722599621aF8A6af0F23b0dB8184a", "bytecode_present": true, "checked": "no evidence of connection found; not deep-dived"},
+      "PointsHubV2": {"address": "0x748560eaCcd4C01FC29b3B5b72d3b8C85B2B5017", "bytecode_present": true, "checked": "assetController.getAssetBalance() reverts (not a registered asset)"},
+      "StakingModule": {
+        "address": "0x80D9b50f4f1ECdd30CD61E400bf8B9b74eC8795f",
+        "bytecode_present": false,
+        "finding": "CRITICAL DOCS-VS-REALITY MISMATCH: documentation describes this as live ('PPT staking, 1x-2x boost') but ZERO bytecode exists at this address on BSC as of this snapshot. Either never deployed, redeployed elsewhere without a docs update, or stale documentation. vault.balanceOf(this_address) = 0 (consistent with non-existence)."
+      }
+    }
+  }
+}
