@@ -1,5 +1,17 @@
 # Contract security mapping: PPT (Paimon Prime Vault)
 
+> **⚑ Update — an exploitability audit now exists: [`SECURITY_AUDIT.md`](SECURITY_AUDIT.md).**
+> Since this mapping was produced, **three of the four implementations became verified on
+> BscScan** and were recovered with the task-supplied Etherscan V2 key — the full custom
+> source is in [`source/`](source/). The audit reconstructs the accounting model from that
+> source, derives its invariants, and adversarially tests every unprivileged value/authority
+> path. **Result: zero qualifying unprivileged-attacker findings** (deposit/redeem math is
+> NAV-neutral, access control is complete, the NAV oracle is fully role-gated). The dominant
+> *real* risks — a single-EOA operator/keeper tier, and a NAV 94% backed by an illiquid,
+> self-held, keeper-priced token (`HYD`) — are documented there but fall outside the
+> unprivileged-attacker gate. The mapping below remains accurate; note only that "every
+> implementation is unverified" is now superseded for the three core contracts.
+
 **Status: The graph, live state, and docs-vs-reality checks are complete. Role-holder resolution is partial: one privileged EOA was concretely identified and confirmed (see below), but the higher admin/upgrader tier remains unknown after a full historical-scan attempt hit a hard infrastructure wall. See "What's still missing" below and `data/roles.json`.**
 
 Defensive-security graph mapping (not an exploitability assessment) for one target handed over from a discovery step. Produced by walking the full on-chain graph — everything the target depends on, and everything that holds power over it — and recording live chain state alongside whatever code could be recovered.

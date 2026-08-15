@@ -11,3 +11,8 @@ names. These are mapping exercises, not exploitability assessments.
 
 - [`reports/paimon-ppt-vault-bsc/`](reports/paimon-ppt-vault-bsc/) — Paimon Finance "PPT"
   (Prime Vault), BSC. **Partial** — see that report's status line and `GAPS.md`.
+  - **Exploitability audit:** [`reports/paimon-ppt-vault-bsc/SECURITY_AUDIT.md`](reports/paimon-ppt-vault-bsc/SECURITY_AUDIT.md)
+    — unprivileged-attacker review against the now-recovered verified source
+    ([`source/`](reports/paimon-ppt-vault-bsc/source/)). Result: zero qualifying findings;
+    dominant real risks (single-EOA operator/keeper, illiquid self-held NAV backing)
+    documented as outside the unprivileged gate.
